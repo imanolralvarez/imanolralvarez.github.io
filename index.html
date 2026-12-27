@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio de Imanol Rodríguez</title>
+<meta name="description" content="Dashboards, reportes y automatización para negocios en Panamá. Pruebe los demos: están hechos con datos inventados.">
+<meta property="og:title" content="Imanol Rodríguez: dashboards, reportes y automatización">
+<meta property="og:description" content="Pruebe los demos: están hechos con datos inventados.">
+<meta property="og:image" content="https://imanolralvarez.github.io/img/powerbi-1.png">
+<meta property="og:url" content="https://imanolralvarez.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd02e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='16' text-anchor='middle' fill='%2317181c'%3EIR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Martian+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--fondo:light-dark(#fff,#15171c);--campo:light-dark(#f3f2ec,#1d2027);--papel:light-dark(#fff,#262a33);
+--tinta:light-dark(#17181c,#f3f2ee);--suave:light-dark(#5a5d64,#aeb2bb);--linea:light-dark(#d9d8d0,#3a3f4a);
+--amarillo:light-dark(#ffd02e,#e9b81c);--azul:#2147c7;--marca:light-dark(#2147c7,#8fa9ff);--antes:light-dark(#9a9da4,#7d828d);
+--rojo:light-dark(#c4322a,#ff8a80);--silencio:light-dark(#f9d5d1,#5a2a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+:root{--lado:max(5vw,16px,(100% - 1180px)/2)}
+html{scroll-padding-top:0}
+body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:var(--fondo);color:var(--tinta);font:17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.banda{padding:clamp(40px,6vw,80px) var(--lado)}
+.gris{background:var(--campo)}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1.07;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(27px,3.8vw,40px);max-width:22em}h3{font-size:19px;font-weight:700;line-height:1.25}
+.intro{margin-top:14px;max-width:64ch;color:var(--suave)}
+.nota{color:var(--suave);font-size:14.5px;margin-top:18px;max-width:70ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+.dos{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.scroll{overflow-x:auto}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* portada */
+.hero{background:var(--amarillo);color:#17181c;padding:18px var(--lado) clamp(40px,6vw,72px)}
+.hero nav{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700;padding-block:6px}
+.hero nav a{padding:10px 0}
+.hero .dos{align-items:center;margin-top:clamp(18px,3vw,34px)}
+.hero p.lema{font-size:19px;margin-top:20px;max-width:33em}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.boton{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;background:#17181c;color:#fff;font-weight:700;text-decoration:none;border:2px solid #17181c}
+.boton.claro{background:transparent;color:#17181c}
+.recibo{justify-self:center;position:relative;width:min(350px,100%);transform:rotate(2.4deg);filter:drop-shadow(12px 14px 0 rgb(120 84 0/.28))}
+.recibo>div{background:#fffef9;color:#26272c;font:13.5px/1.35 "Martian Mono",Consolas,monospace;padding:26px 22px 112px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+.recibo p{text-align:center}.recibo p b{font-size:17px}
+.recibo dl{border-top:2px dashed #b9b6a8;margin-top:14px;padding-top:12px;display:grid;grid-template-columns:1fr auto;gap:8px 12px}
+.recibo dd{text-align:right;font-variant-numeric:tabular-nums}
+.recibo .total{font-weight:700}
+.recibo small{display:block;text-align:center;margin-top:20px;font-size:13px;color:#5d5e60}
+.sello{position:absolute;right:20px;bottom:32px;transform:rotate(-9deg);border:4px solid var(--azul);border-radius:9px;color:var(--azul);font:900 34px/1 Archivo,Arial,sans-serif;font-stretch:125%;padding:9px 13px 7px;opacity:.88;mix-blend-mode:multiply}
+
+/* indice */
+.indice{display:flex;gap:24px;padding:0 var(--lado);background:var(--fondo);border-bottom:1px solid var(--linea);white-space:nowrap;font-weight:600;font-size:15.5px;z-index:3}
+.indice a{flex:none;text-decoration:none;padding:14px 0}.indice a:hover{color:var(--marca)}
+@media(min-width:900px){html{scroll-padding-top:64px}.indice{position:sticky;top:0}}
+
+/* controles y cifras */
+.controles{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 15px;border:1.5px solid var(--linea);border-radius:6px;background:var(--papel);font-weight:600;font-size:16px}
+.seg button[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.hallazgo{font-size:clamp(20px,2.5vw,26px);font-weight:700;line-height:1.28;margin-top:26px;max-width:36em;min-height:2.6em;text-wrap:pretty}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin-top:22px;border-block:1px solid var(--linea);padding-block:18px}
+.cifras b{display:block;font-size:clamp(25px,3.2vw,34px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.cifras span{color:var(--suave);font-size:15px}
+figcaption{font-weight:700;margin-bottom:14px}
+figcaption span{font-weight:400;color:var(--suave);font-size:15px;white-space:nowrap}
+figcaption i{display:inline-block;width:12px;height:12px;background:var(--marca);margin:0 5px 0 12px;vertical-align:-1px}figcaption i.a{height:3px;background:var(--antes);vertical-align:4px}
+.panel{margin-top:30px}
+.horas{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;height:210px}
+.horas button{border:0;background:none;padding:0;display:grid;grid-template-rows:1fr 24px;font-size:13px;color:var(--suave);border-radius:3px}
+.horas button:is(:hover,:focus-visible,.si){background:color-mix(in srgb,var(--marca) 12%,transparent);color:var(--tinta)}
+.horas div{position:relative}
+.horas div i{position:absolute;inset:auto 12% 0;background:var(--marca);border-radius:3px 3px 0 0}
+.horas div i.a{background:none;border-top:3px solid var(--antes);inset-inline:0;border-radius:0}
+.lectura{margin-top:14px;min-height:3.1em;font-size:16px}
+.barras li{display:grid;grid-template-columns:9.6em 1fr auto;align-items:center;gap:10px;padding:7px 0;font-size:16px}
+.barras i{display:block;height:20px;background:var(--marca);border-radius:0 3px 3px 0}
+.barras b{font-variant-numeric:tabular-nums}
+details{margin-top:22px}summary{cursor:pointer;font-weight:600;padding:10px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--linea)}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:600;color:var(--suave)}
+
+/* clientes */
+.clientes{margin-top:22px;border-top:1px solid var(--linea)}
+.clientes button{width:100%;display:grid;grid-template-columns:4.2em 1fr 5.2em;gap:10px;align-items:center;min-height:44px;border:0;border-bottom:1px solid var(--linea);background:none;text-align:left;padding:0 6px;font-size:16px}
+.clientes button:is(:hover,.si){background:var(--papel)}
+.clientes button.si{box-shadow:inset 0 0 0 2px var(--marca)}
+.clientes b:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tira{position:relative;height:22px}
+.tira i{position:absolute;top:7px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--marca)}
+.tira i.s{top:1px;height:20px;width:auto;margin:0;border-radius:3px;background:var(--silencio)}
+.meses{display:grid;grid-template-columns:4.2em 1fr 5.2em;gap:10px;padding:8px 6px 0;color:var(--suave);font-size:13.5px}
+.meses div{display:flex;justify-content:space-between}
+.reglas{display:grid;gap:16px;margin-top:14px}
+.reglas .b{height:26px;background:color-mix(in srgb,var(--marca) 28%,transparent);border-radius:3px;margin-top:5px}
+.reglas .b i{display:block;height:100%;background:var(--marca);border-radius:3px 0 0 3px}
+
+/* el correo que llega solo */
+.correo{background:#fff;color:#17181c;border:1px solid var(--linea);border-radius:10px;overflow:hidden;text-align:center}
+.correo p{padding:12px 16px;background:#eceef1;font-size:14.5px;text-align:left}
+.correo div{text-align:left}
+.correo.corta div{max-height:600px;overflow:hidden;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+.correo .accion.no{margin:6px 16px 20px;border-color:var(--azul);color:var(--azul)}.correo:not(.corta) button{display:none}
+@media(min-width:900px){.quieto{position:sticky;top:76px;align-self:start}}
+
+/* autorizacion */
+.azul{background:var(--azul);color:#fff}
+.azul .intro,.azul .nota{color:#dbe3ff}
+.azul :focus-visible{outline-color:#ffd02e}
+.caja{background:var(--papel);color:var(--tinta);border-radius:10px;padding:clamp(18px,3vw,30px)}
+form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:16px}
+input:not([type=range]){min-height:48px;padding:0 12px;border:1.5px solid var(--antes);border-radius:6px;background:var(--fondo);width:100%}
+.accion{min-height:48px;padding:0 20px;border-radius:6px;border:2px solid var(--marca);background:var(--marca);color:var(--fondo);font-weight:700}
+.accion.no{background:none;color:var(--marca)}
+.camino{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:14.5px;line-height:1.25}
+.camino li{border-top:6px solid var(--linea);padding:9px 4px 0 0;color:var(--suave)}
+.camino .ok{border-color:var(--marca);color:var(--tinta)}.camino .ya{border-color:var(--amarillo);color:var(--tinta);font-weight:700}.camino .mal{border-color:var(--rojo);color:var(--tinta)}
+#decision{margin-top:18px;min-height:8.4em}
+#decision .botones{margin-top:12px}
+.registro{margin-top:16px;border-top:1px solid var(--linea);font-size:15px}
+.registro li{padding:9px 0;border-bottom:1px solid var(--linea)}
+.antes{display:grid;gap:22px;margin-top:30px}
+.antes .b{display:grid;grid-template-columns:4.6em 1fr;align-items:center;gap:10px;margin-top:7px;font-size:15.5px}
+.antes .b i{display:block;height:24px;background:#fff;border-radius:0 3px 3px 0}.antes .d i{background:#ffd02e}
+
+/* pronostico */
+svg{display:block;width:100%;height:270px;overflow:visible}
+svg text{font:600 13.5px Archivo,"Segoe UI",sans-serif;fill:var(--suave)}
+input[type=range]{width:100%;height:44px;accent-color:var(--marca)}
+.calculo{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;font-weight:700;font-size:20px;margin-top:8px}
+.fallo li{display:grid;grid-template-columns:10.5em 1fr auto;gap:10px;align-items:center;padding:7px 0;font-size:16px}
+.fallo i{display:block;height:20px;border-radius:0 3px 3px 0;min-width:2px}
+
+/* archivos */
+.crudos{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:28px}
+pre{margin:10px 0 0;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:14px;letter-spacing:-.04em;font:13px/1.75 "Martian Mono",Consolas,monospace;overflow-x:auto}
+mark{background:var(--silencio);color:inherit;border-radius:3px;padding:1px 2px}
+.crudos p{font-size:15.5px;margin-top:10px;color:var(--suave)}
+.limpio :is(th,td):not(:last-child){text-align:left}
+.limpio{margin-top:26px;background:var(--papel);border:2px solid var(--marca);border-radius:8px;padding:8px 18px 14px}
+@media(max-width:600px){.limpio :is(th,td):nth-child(3){display:none}.limpio :is(th,td){padding-inline:0 8px;font-size:14px}.limpio :is(th,td):last-child{padding-right:0}.limpio{padding-inline:12px}}
+
+/* power bi */
+.fotos{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:10px}
+.fotos figure{flex:0 0 min(100%,980px);scroll-snap-align:start}
+.fotos img{width:100%;height:auto;display:block;border:1px solid var(--linea);border-radius:8px}
+.fotos figcaption{margin:10px 0 0;font-weight:400;color:var(--suave)}
+.pasa{display:flex;gap:10px;margin-top:10px}
+
+/* cierre */
+.pasos{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:28px}
+.pasos li{border-top:6px solid var(--amarillo);padding-top:14px}
+.pasos p,.lista li{margin-top:8px;color:var(--suave)}
+.lista{margin-top:16px;display:grid;gap:4px;max-width:62ch}.lista b{color:var(--tinta)}
+.final{background:var(--amarillo);color:#17181c}
+.final p{margin-top:14px;max-width:56ch;font-size:19px}
+.final ul{margin-top:26px;display:grid;gap:2px}
+.final li a{font-weight:700;font-size:clamp(17px,2.6vw,22px);display:inline-block;padding:9px 0;overflow-wrap:anywhere}
+.final small{display:block;margin-top:30px;font-size:14.5px;max-width:70ch}
+@media(max-width:480px){.barras li{grid-template-columns:7.6em 1fr auto;font-size:15px}.fallo li{grid-template-columns:8.6em 1fr auto;font-size:15px}.camino{font-size:13px}.sello{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav><span>Imanol Rodríguez</span><a href="#contacto">Contacto</a></nav>
+<div class="dos">
+<div>
+<h1>Antes de entregarle un número, lo cuadro con su caja</h1>
+<p class="lema">Hago dashboards, reportes y automatizaciones para negocios en Panamá, con los datos que ya tienen. Abajo hay demos para que los pruebe usted.</p>
+<p class="botones"><a class="boton" href="https://wa.me/50767289933?text=Hola%2C%20Imanol.%20Vi%20su%20portafolio%20y%20quiero%20contarle%20qu%C3%A9%20reporte%20me%20quita%20tiempo.">Escríbame por WhatsApp</a><a class="boton claro" href="#reporte">Probar los demos</a></p>
+</div>
+<div class="recibo"><div>
+<p><b>FONDA EJEMPLO</b><br>Cuadre de noviembre</p>
+<dl><dt>Caja Centro</dt><dd>65,811.25</dd><dt>Caja Norte</dt><dd>66,476.00</dd><dt>Caja Oeste</dt><dd>55,587.50</dd></dl>
+<dl class="total"><dt>Suma de cajas</dt><dd>187,874.75</dd><dt>Dashboard</dt><dd>187,874.75</dd><dt>Diferencia</dt><dd>0.00</dd></dl>
+<small>Negocio y ventas inventados</small>
+</div><span class="sello" aria-hidden="true">CUADRA</span></div>
+</div>
+</header>
+
+<nav class="indice scroll" aria-label="Demos"><a href="#reporte">Reporte que llega solo</a><a href="#locales">Tres locales</a><a href="#clientes">Clientes que se van</a><a href="#autorizar">Autorizaciones</a><a href="#pronostico">Forecast</a><a href="#archivos">Archivos desordenados</a><a href="#powerbi">Power BI</a><a href="#dataguia">DataGuía</a><a href="#como">Cómo trabajo</a></nav>
+
+<main>
+<section class="banda gris" id="reporte">
+<h2>Su reporte llega solo, y si no cuadra, no sale</h2>
+<p class="intro">Es lunes. El archivo de ventas cae en una carpeta, un programa lo suma, lo compara con el total de su sistema y escribe el correo. ¿Qué pasó esta vez?</p>
+<div class="controles"><div class="seg" id="f-lunes" role="group" aria-label="Qué pasó el lunes"></div></div>
+<div class="dos panel">
+<div class="quieto"><p class="hallazgo" id="h-lunes" aria-live="polite" style="margin-top:0"></p><p class="nota">El correo es el que escribe el programa, con ventas inventadas. Se instala en la cuenta de su empresa, sea de Google o de Microsoft 365, y su sistema no se toca.</p></div>
+<div class="correo" id="correo"><p id="sobre"></p><div id="carta"></div><button type="button" class="accion no" id="entero">Ver el correo completo</button></div>
+</div>
+</section>
+
+<section class="banda" id="locales">
+<h2>¿Qué local hay que revisar primero?</h2>
+<p class="intro">Tres locales inventados, cada uno con su caja. Elija un local y un mes, y mire qué cambió.</p>
+<div class="controles"><div class="seg" id="f-local" role="group" aria-label="Local"></div><div class="seg" id="f-mes" role="group" aria-label="Mes"></div></div>
+<p class="hallazgo" id="h-local" aria-live="polite"></p>
+<div class="cifras" id="cifras"></div>
+<div class="dos panel">
+<figure><figcaption>Venta por hora <span id="l-horas"></span></figcaption><div class="horas" id="horas"></div><p class="lectura" id="lee-hora"></p></figure>
+<figure><figcaption>Lo que más se vende</figcaption><ul class="barras" id="platos"></ul></figure>
+</div>
+<details><summary>Ver la venta por hora en tabla</summary><div class="scroll"><table id="t-horas"></table></div></details>
+</section>
+
+<section class="banda gris" id="clientes">
+<h2>22 clientes se están yendo, y 14 son de la misma ruta</h2>
+<p class="intro">Una distribuidora se suele enterar cuando el cliente ya le compra a otro. Esta lista compara el silencio de cada uno con su propio ritmo: a quien pide cada semana, 20 días de silencio ya son una alarma. Toque un cliente.</p>
+<div class="controles"><div class="seg" id="f-ruta" role="group" aria-label="Ruta"></div></div>
+<div class="dos panel">
+<div><div class="clientes" id="lista"></div><div class="meses" aria-hidden="true"><span></span><div><span>jul</span><span>ago</span><span>sep</span><span>oct</span><span>nov</span><span>dic</span></div><span></span></div><p class="nota" id="cuantos" style="margin-top:8px"></p></div>
+<div>
+<p class="hallazgo" id="lee-cliente" aria-live="polite" style="margin-top:0"></p>
+<p class="nota">Clientes y compras inventados. Cada punto es una compra. La franja del final es el tiempo que lleva sin comprar. Solo hacen falta códigos de cliente, sin nombres ni teléfonos.</p>
+<h3 style="margin-top:34px">¿Se puede confiar en la lista?</h3>
+<p class="nota" style="margin-top:8px">Se repitió en 8 fechas pasadas, cuando 103 clientes estaban por irse.</p>
+<div class="reglas" id="reglas"></div>
+</div>
+</div>
+</section>
+
+<section class="banda azul" id="autorizar">
+<h2>Una compra que no se queda esperando al gerente</h2>
+<p class="intro">En muchas oficinas el pedido se escribe tres veces y espera a que alguien encuentre a quien autoriza. Haga uno y mire por dónde pasa. Hasta B/. 200 sigue solo; si pasa, al gerente le llega un correo con dos botones y decide desde ahí.</p>
+<div class="dos panel">
+<div class="caja">
+<form id="pedido"><label for="que">¿Qué hace falta?<input id="que" maxlength="60" autocomplete="off" value="Bolsas y empaques"></label><label for="monto">Monto en balboas<input id="monto" inputmode="decimal" maxlength="14" autocomplete="off" value="350"></label><button class="accion">Enviar pedido</button></form>
+<div class="antes" style="border-top:1px solid var(--linea);padding-top:22px"><ol class="camino" id="camino"></ol></div>
+<div id="decision" aria-live="polite"></div>
+</div>
+<div>
+<h3>Lo que queda anotado</h3>
+<ul class="registro" id="registro" style="border-color:#7f97ea"></ul>
+<div class="antes">
+<div><h3>Trabajo por pedido</h3><div class="b"><span>Hoy</span><span><i style="width:100%"></i></span></div><div class="b d"><span>Después</span><span><i style="width:21%"></i></span></div><p class="nota" style="margin-top:6px">De 48 a 10 minutos</p></div>
+<div><h3>Espera por pedido</h3><div class="b"><span>Hoy</span><span><i style="width:100%"></i></span></div><div class="b d"><span>Después</span><span><i style="width:12%"></i></span></div><p class="nota" style="margin-top:6px">De 32 a 4 horas</p></div>
+</div>
+<p class="nota">Tiempos inventados. Con su negocio se miden antes de empezar y otra vez al mes.</p>
+</div>
+</div>
+</section>
+
+<section class="banda" id="pronostico">
+<h2>¿Cuánto vendió esa semana? Calcule usted primero</h2>
+<p class="intro">Un minisúper inventado tiene dos años de ventas guardadas. Mueva la barra hasta lo que usted cree que vendió la semana marcada, y compare con el forecast.</p>
+<div class="dos panel">
+<div>
+<figure><figcaption id="t-semana"></figcaption><svg id="grafico" role="img" aria-labelledby="t-semana"></svg></figure>
+<input type="range" id="calculo" step="50" aria-label="Su cálculo de la venta de la semana">
+<p class="calculo"><output id="v-calculo" for="calculo"></output><button class="accion" id="ver" type="button">Ver qué pasó</button></p>
+</div>
+<div>
+<p class="hallazgo" id="lee-semana" aria-live="polite" style="margin-top:0"></p>
+<ul class="fallo" id="fallo" style="margin-top:18px"></ul>
+<p class="nota">En las 16 semanas de prueba, que el modelo no había visto, falló <b>3.6 balboas de cada 100</b>. El promedio de las últimas 4 semanas falló 7.4. Si el modelo no le gana a ese promedio, se usa el promedio y se le dice.</p>
+</div>
+</div>
+</section>
+
+<section class="banda gris" id="archivos">
+<h2>Tres cajas, tres formatos, una sola tabla</h2>
+<p class="intro">Así salen los archivos cuando cada local exporta por su lado (aquí van recortados y con datos inventados). Lo marcado es lo que hay que arreglar antes de sumar.</p>
+<div class="crudos">
+<div><h3>Centro, en CSV</h3><pre>Fecha;Descripcion;Cant;Importe
+<mark>01/09/2026</mark>;Almuerzo ejecutivo;2;<mark>10,00</mark>
+<mark>01/09/2026</mark>;Carimañolas;1;<mark>3,00</mark></pre><p>Coma en los centavos y punto y coma entre columnas.</p></div>
+<div><h3>Norte, en Excel</h3><pre><mark>Reporte de ventas por artículo</mark>
+Artículo       Tipo        Total
+Arroz c/ pollo <mark>Devolución   6.00</mark>
+<mark>TOTAL              188,059.50</mark></pre><p>Títulos arriba, un total abajo y 21 devoluciones escritas en positivo.</p></div>
+<div><h3>Oeste, en CSV</h3><pre>fecha_hora,producto,total
+<mark>2026-09-01 10:53</mark>,<mark>COSTILLAS BBQ </mark>,12.50
+<mark>2026-09-01 10:53</mark>,<mark>CAFE</mark>,1.00</pre><p>Fecha y hora juntas, y nombres sin tildes y en mayúsculas.</p></div>
+</div>
+<div class="limpio"><table><thead><tr><th>Local</th><th>Fecha</th><th>Hora</th><th>Plato</th><th>Importe</th></tr></thead><tbody id="limpia"></tbody></table></div>
+<div class="cifras"><div><b>102,374</b><span>líneas en una sola tabla</span></div><div><b>43,580</b><span>nombres llevados al catálogo</span></div><div><b>B/.&nbsp;557,791</b><span>en tres meses, igual que las cajas</span></div></div>
+</section>
+
+<section class="banda" id="powerbi">
+<h2>El mismo dashboard, hecho en Power BI</h2>
+<p class="intro">Tres páginas y 12 medidas DAX con ventas inventadas, comprobadas contra los archivos de las cajas. Si su empresa ya tiene Power BI y nadie lo usa, también se puede arreglar el que tienen.</p>
+<div class="fotos" id="fotos" tabindex="0" aria-label="Páginas del dashboard en Power BI">
+<figure><img src="img/powerbi-1.png" width="1380" height="776" alt="Página de resumen: Oeste bajó 15.8 % en noviembre, y la baja está en la cena"><figcaption>El título lo escribe el dashboard según el mes que se elija.</figcaption></figure>
+<figure><img src="img/powerbi-2.png" width="1380" height="776" loading="lazy" alt="Página de días y horas con un mapa de calor"><figcaption>Qué día y a qué hora entra la plata, para armar los turnos.</figcaption></figure>
+<figure><img src="img/powerbi-3.png" width="1380" height="776" loading="lazy" alt="Página de platos, devoluciones y cuadre con las cajas"><figcaption>Qué se vende, qué se devuelve y el cuadre con cada caja.</figcaption></figure>
+</div>
+<div class="pasa"><button class="accion no" id="atras" type="button">Anterior</button><button class="accion no" id="sigue" type="button">Siguiente</button></div>
+</section>
+
+<section class="banda gris" id="dataguia">
+<div class="dos" style="align-items:center">
+<div>
+<h2>DataGuía, la app que hice para tiendas</h2>
+<p class="intro">Se sube el Excel de ventas tal como sale de la caja. La app lo ordena, pregunta lo que no entiende y arma un informe de una hoja: qué se vendió, qué se está acabando y qué conviene pedir. Cada número enseña la consulta con la que se calculó.</p>
+<p class="intro">El código es abierto y tiene más de 1,700 pruebas automáticas.</p>
+<p class="botones"><a class="boton" style="background:var(--tinta);color:var(--fondo);border-color:var(--tinta)" href="https://github.com/imanolralvarez/dataguia/blob/main/docs/GUIA-CON-FOTOS.md">Verla con fotos</a><a class="boton claro" style="color:var(--tinta);border-color:var(--tinta)" href="https://dataguia.streamlit.app">Abrir la demo</a><a class="boton claro" style="color:var(--tinta);border-color:var(--tinta)" href="https://github.com/imanolralvarez/dataguia">Ver el código</a></p>
+<p class="nota">Si nadie la ha usado en unas horas, la demo está dormida. Toque «Yes, get this app back up!», espere uno o dos minutos y recargue la página.</p>
+</div>
+<img src="img/dataguia.png" width="1140" height="1210" loading="lazy" alt="Informe de DataGuía con las ventas de una tienda de ejemplo" style="width:100%;height:auto;border:1px solid var(--linea);border-radius:8px">
+</div>
+</section>
+
+<section class="banda" id="como">
+<h2>Cómo trabajo</h2>
+<ol class="pasos">
+<li><h3>Hablamos 20 minutos</h3><p>Por videollamada y sin costo. Me cuenta qué le quita tiempo, sin mandar archivos. Si algo más simple le resuelve, se lo digo.</p></li>
+<li><h3>Acordamos por escrito</h3><p>Qué va a recibir, cuándo y con qué prueba sabremos que quedó. Paga la mitad al empezar.</p></li>
+<li><h3>Lo comprobamos juntos</h3><p>Hacemos esa prueba con sus datos: por ejemplo, que el total cuadre con el de su sistema. La otra mitad la paga cuando pasa.</p></li>
+<li><h3>Se queda con todo</h3><p>Los archivos, una página de uso y 30 días de ajustes. Lo que se automatiza vive en sus cuentas. Si lo quiere cada mes, el mes que falle por algo mío no se paga.</p></li>
+</ol>
+<div class="dos panel" style="margin-top:clamp(40px,5vw,64px)">
+<div><h2>Sus datos</h2><ul class="lista"><li><b>Pido lo mínimo.</b> Con códigos basta: sin cédulas ni teléfonos de sus clientes.</li><li><b>Trabajo con una copia.</b> Su sistema no se toca.</li><li><b>Usted pone las reglas.</b> Lo que se sale de ellas lo decide una persona, y ningún pago se hace solo.</li><li><b>Al terminar</b> le entrego todo y borro mi copia.</li></ul></div>
+<div><h2>Quién soy</h2><p class="intro">Soy Imanol Rodríguez. Estudio Ingeniería de Software en la UTP, hice mi pasantía armando reportes de ventas e inventario y tengo el curso de ingeniería de datos de AWS Academy. Trabajo con Power BI, SQL, Python y Power Automate. Estoy tomando mis primeros proyectos por mi cuenta, así que usted trata conmigo de principio a fin.</p></div>
+</div>
+</section>
+</main>
+
+<footer class="banda final" id="contacto">
+<h2>¿Qué reporte le quita la mañana?</h2>
+<p>Cuéntemelo en dos líneas y le digo si se puede dejar listo antes de que llegue a la oficina.</p>
+<ul><li><a href="https://wa.me/50767289933?text=Hola%2C%20Imanol.%20Vi%20su%20portafolio%20y%20quiero%20contarle%20qu%C3%A9%20reporte%20me%20quita%20tiempo.">WhatsApp +507 6728-9933</a></li><li><a href="mailto:imanolralvarez.g@gmail.com">imanolralvarez.g@gmail.com</a></li><li><a href="https://www.linkedin.com/in/imanolralvarez">linkedin.com/in/imanolralvarez</a></li></ul>
+<small>Los negocios, los clientes y las cifras de los demos son inventados. Esta página no usa cookies ni guarda lo que usted escribe.</small>
+</footer>
+
+<script type="application/json" id="datos">{"correos":[{"n":"Todo bien","para":"gerente@ejemplo.com","asunto":"Ventas, semana del 14 al 20 de diciembre de 2026: B/. 16,418.04","html":"<div style=\"max-width:640px;margin:0 auto;padding:22px 16px;background:#ffffff;color:#17181c;font-family:Arial,sans-serif;line-height:1.45\">\n<p style=\"margin:0;color:#5a6270;font-size:14px\">Ferretería Ejemplo<\/p>\n<h3 style=\"font-size:20px;margin:2px 0 14px\">Ventas de la semana del 14 al 20 de diciembre de 2026<\/h3>\n<p style=\"margin:0;font-size:32px;font-weight:700\">B/.&nbsp;16,418.04<\/p>\n<p style=\"margin:2px 0 0;font-size:15px\">B/.&nbsp;814.52 más que la semana anterior (+5&nbsp;%)<\/p>\n<p style=\"margin:16px 0 0;padding:10px 12px;background:#eaf6ee;border-left:4px solid #2f9e44;font-size:14px\"><b>Cuadra con su sistema.<\/b> Reporte: B/.&nbsp;16,418.04. Sistema: B/.&nbsp;16,418.04. Diferencia: B/.&nbsp;0.00.<\/p>\n<p style=\"margin:14px 0 0;font-size:15px\"><b>Lo que más cambió:<\/b> Pinturas, B/.&nbsp;1,329.93 más que la semana anterior.<\/p>\n<h4 style=\"font-size:16px;margin:26px 0 6px\">Por local<\/h4><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse:collapse;font-size:14px\"><tr><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left;color:#5a6270;font-weight:600;white-space:nowrap\">Local<\/th><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270;font-weight:600;white-space:nowrap\">Venta (B/.)<\/th><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270;font-weight:600;white-space:nowrap\">Antes<\/th><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270;font-weight:600;white-space:nowrap\">Cambio<\/th><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\">Centro<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\"><b>9,778.44<\/b><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270\">9,774.42<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\">0&nbsp;%<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\">Costa<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\"><b>6,639.60<\/b><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270\">5,829.10<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\">+14&nbsp;%<\/td><\/tr><\/table>\n<h4 style=\"font-size:16px;margin:26px 0 6px\">Por categoría<\/h4><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse:collapse;font-size:14px\"><tr><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left;color:#5a6270;font-weight:600;white-space:nowrap\">Categoría<\/th><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270;font-weight:600;white-space:nowrap\">Venta (B/.)<\/th><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270;font-weight:600;white-space:nowrap\">Antes<\/th><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270;font-weight:600;white-space:nowrap\">Cambio<\/th><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\">Materiales<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\"><b>6,232.92<\/b><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270\">6,017.67<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\">+4&nbsp;%<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\">Pinturas<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\"><b>4,072.29<\/b><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270\">2,742.36<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\">+48&nbsp;%<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\">Herramientas<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\"><b>2,570.97<\/b><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270\">2,562.70<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\">0&nbsp;%<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\">Electricidad<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\"><b>2,177.71<\/b><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270\">2,233.90<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\">-3&nbsp;%<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\">Plomería<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\"><b>1,364.15<\/b><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270\">2,046.89<\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right\">-33&nbsp;%<\/td><\/tr><\/table>\n<h4 style=\"font-size:16px;margin:26px 0 6px\">Por día<\/h4><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse:collapse;font-size:14px\"><tr><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left;color:#5a6270;font-weight:600;white-space:nowrap\">Día<\/th><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270;font-weight:600;white-space:nowrap\"><\/th><th scope=\"col\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;color:#5a6270;font-weight:600;white-space:nowrap\">Venta (B/.)<\/th><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left;white-space:nowrap\">lunes 14<\/td><td width=\"55%\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\"><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td width=\"68%\" height=\"12\" bgcolor=\"#2147c7\" style=\"font-size:0;line-height:0\">&nbsp;<\/td><td style=\"font-size:0;line-height:0\">&nbsp;<\/td><\/tr><\/table><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;white-space:nowrap\">2,405.45<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left;white-space:nowrap\">martes 15<\/td><td width=\"55%\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\"><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td width=\"65%\" height=\"12\" bgcolor=\"#2147c7\" style=\"font-size:0;line-height:0\">&nbsp;<\/td><td style=\"font-size:0;line-height:0\">&nbsp;<\/td><\/tr><\/table><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;white-space:nowrap\">2,279.48<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left;white-space:nowrap\">miércoles 16<\/td><td width=\"55%\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\"><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td width=\"67%\" height=\"12\" bgcolor=\"#2147c7\" style=\"font-size:0;line-height:0\">&nbsp;<\/td><td style=\"font-size:0;line-height:0\">&nbsp;<\/td><\/tr><\/table><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;white-space:nowrap\">2,374.74<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left;white-space:nowrap\">jueves 17<\/td><td width=\"55%\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\"><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td width=\"69%\" height=\"12\" bgcolor=\"#2147c7\" style=\"font-size:0;line-height:0\">&nbsp;<\/td><td style=\"font-size:0;line-height:0\">&nbsp;<\/td><\/tr><\/table><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;white-space:nowrap\">2,449.70<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left;white-space:nowrap\">viernes 18<\/td><td width=\"55%\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\"><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td width=\"66%\" height=\"12\" bgcolor=\"#2147c7\" style=\"font-size:0;line-height:0\">&nbsp;<\/td><td style=\"font-size:0;line-height:0\">&nbsp;<\/td><\/tr><\/table><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;white-space:nowrap\">2,342.37<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left;white-space:nowrap\">sábado 19<\/td><td width=\"55%\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\"><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td width=\"100%\" height=\"12\" bgcolor=\"#2147c7\" style=\"font-size:0;line-height:0\">&nbsp;<\/td><td style=\"font-size:0;line-height:0\">&nbsp;<\/td><\/tr><\/table><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;white-space:nowrap\">3,526.17<\/td><\/tr><tr><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left;white-space:nowrap\">domingo 20<\/td><td width=\"55%\" style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:left\"><table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" role=\"presentation\"><tr><td width=\"29%\" height=\"12\" bgcolor=\"#2147c7\" style=\"font-size:0;line-height:0\">&nbsp;<\/td><td style=\"font-size:0;line-height:0\">&nbsp;<\/td><\/tr><\/table><\/td><td style=\"padding:7px 8px;border-bottom:1px solid #e3e6ea;text-align:right;white-space:nowrap\">1,040.13<\/td><\/tr><\/table>\n<p style=\"margin:22px 0 0;color:#5a6270;font-size:13px\">Sale de «ventas_2026-12-14.csv», 294 filas. Lo arma un programa: si el total no cuadra con su sistema, no se manda.<\/p>\n<\/div>"},{"n":"Falta una factura","para":"imanol@ejemplo.com","asunto":"No salió el reporte: semana del 14 al 20 de diciembre de 2026","html":"<div style=\"max-width:640px;margin:0 auto;padding:22px 16px;background:#ffffff;color:#17181c;font:15px/1.5 Arial,sans-serif\"><p style=\"margin:0;color:#5a6270;font-size:14px\">Ferretería Ejemplo<\/p><h3 style=\"font-size:20px;margin:2px 0 14px\">El reporte no salió<\/h3><p style=\"margin:0;padding:10px 12px;background:#fff4e5;border-left:4px solid #e8590c\">No cuadra: el reporte suma B/.&nbsp;16,324.15 y su sistema dice B/.&nbsp;16,418.04. Diferencia: B/.&nbsp;93.89.<\/p><p>El reporte no se mandó a nadie. El programa vuelve a mirar cada hora y lo manda en cuanto se arregle. Si suben el archivo otra vez, vale el último.<\/p><\/div>"},{"n":"Nadie subió el archivo","para":"imanol@ejemplo.com","asunto":"No salió el reporte: semana del 14 al 20 de diciembre de 2026","html":"<div style=\"max-width:640px;margin:0 auto;padding:22px 16px;background:#ffffff;color:#17181c;font:15px/1.5 Arial,sans-serif\"><p style=\"margin:0;color:#5a6270;font-size:14px\">Ferretería Ejemplo<\/p><h3 style=\"font-size:20px;margin:2px 0 14px\">El reporte no salió<\/h3><p style=\"margin:0;padding:10px 12px;background:#fff4e5;border-left:4px solid #e8590c\">Falta el archivo de la semana del 14 al 20 de diciembre de 2026. Hay que subirlo a la carpeta.<\/p><p>El reporte no se mandó a nadie. El programa vuelve a mirar cada hora y lo manda en cuanto se arregle. Si suben el archivo otra vez, vale el último.<\/p><\/div>"}],"fonda":{"Centro":[{"v":58672.25,"t":3671,"h":[1476.75,7319.5,17661.0,14262.75,5994.75,2136.5,1650.0,2737.25,2193.25,1874.75,1365.75],"p":[410.0,7385.0,5808.0,3976.0,462.0,1536.0,90.0,3087.5,901.25,868.0,2788.0,250.0,2470.0,3412.5,963.0,904.0,199.5,1312.5,4125.0,4166.5,4492.5,4741.0,575.0,1300.0,1204.0,1245.0]},{"v":61956.0,"t":3835,"h":[1620.5,7273.25,19264.0,14702.0,6450.5,2813.5,2027.0,2059.5,2809.75,1884.25,1051.75],"p":[470.0,7520.0,6486.0,3880.0,498.0,1674.0,124.0,3523.0,899.5,854.0,2550.0,270.0,2840.5,3737.5,1026.0,910.0,196.0,1322.5,4829.0,4407.0,4477.5,4823.5,595.0,1545.0,1218.0,1280.0]},{"v":65811.25,"t":4083,"h":[2413.0,7727.5,19364.5,16498.5,7021.5,2692.25,1453.75,2778.5,2666.5,1836.75,1358.5],"p":[562.0,8020.0,6954.0,4616.0,551.0,1611.0,100.0,3562.0,862.75,938.0,2609.5,295.0,2916.5,3950.0,1119.0,1034.0,213.5,1342.5,4785.0,4699.5,4762.5,5357.0,645.0,1600.0,1235.5,1470.0]}],"Norte":[{"v":59394.5,"t":3139,"h":[1501.25,3502.0,9609.75,9235.25,4859.75,3222.25,2975.0,4182.5,8436.25,7145.25,4725.25],"p":[144.0,7150.0,6426.0,4304.0,146.0,1632.0,100.0,3360.5,283.5,229.25,2635.0,210.0,2745.5,3850.0,1095.0,308.0,227.5,1240.0,5181.0,4738.5,4050.0,5120.5,183.75,1450.0,1267.0,1317.5]},{"v":62189.0,"t":3297,"h":[2097.0,3539.0,9298.75,9335.75,5042.0,3118.5,3043.75,5154.0,8281.25,8430.75,4848.25],"p":[143.0,7740.0,7140.0,4392.0,151.0,1605.0,130.0,3672.5,208.25,302.75,2618.0,300.0,3106.5,3625.0,975.0,290.0,196.0,1430.0,4961.0,4706.0,4897.5,5379.0,195.0,1385.0,1270.5,1370.0]},{"v":66476.0,"t":3498,"h":[2301.25,4048.0,10481.5,9532.25,5019.25,2990.0,3106.5,5511.25,10495.25,8847.5,4143.25],"p":[163.0,8305.0,7098.0,4968.0,178.0,1623.0,144.0,4004.0,250.25,266.0,2771.0,345.0,3372.5,4075.0,1218.0,296.0,182.0,1490.0,5940.0,4641.0,4642.5,5505.5,201.25,1865.0,1442.0,1490.0]}],"Oeste":[{"v":61696.0,"t":3476,"h":[1680.75,4854.0,10627.25,9965.5,4757.75,2425.75,2631.5,4466.25,8067.0,7973.25,4247.0],"p":[425.0,7520.0,6036.0,4192.0,339.0,1581.0,230.0,3354.0,721.0,703.5,2609.5,690.0,3021.0,3662.5,1170.0,744.0,546.0,1300.0,4686.0,4205.5,4350.0,5109.5,485.0,1455.0,1253.0,1307.5]},{"v":66008.5,"t":3714,"h":[1995.5,5351.5,12077.25,10487.75,4731.25,2533.25,2275.25,4554.75,8953.5,8173.0,4875.5],"p":[435.0,8190.0,6372.0,4448.0,399.0,1608.0,286.0,3562.0,775.25,728.0,2609.5,770.0,3201.5,4137.5,1068.0,790.0,507.5,1362.5,5236.0,4517.5,5040.0,5120.5,526.25,1595.0,1298.5,1425.0]},{"v":55587.5,"t":3208,"h":[1805.25,5565.0,11748.0,10379.5,4473.5,2556.75,2291.75,4504.0,4408.0,5249.75,2606.0],"p":[358.0,6490.0,5808.0,3704.0,409.0,1377.0,200.0,3126.5,614.25,630.0,2201.5,590.0,2593.5,3137.5,855.0,702.0,381.5,1105.0,4433.0,3880.5,4350.0,4548.5,433.75,1295.0,1151.5,1212.5]}]},"platos":["Agua 600 ml","Almuerzo ejecutivo","Arroz con pollo","Bistec encebollado","Café","Carimañolas","Cerveza nacional","Ceviche de corvina","Chicha de maracuyá","Chicha de tamarindo","Chuleta ahumada","Copa de vino tinto","Corvina en filete","Costillas BBQ","Flan de coco","Limonada","Michelada","Patacones","Pescado frito entero","Pollo guisado","Ropa vieja con arroz","Sancocho","Soda en lata","Tamal de olla","Tres leches","Yuca frita"],"clientes":{"dias":171,"lista":[{"id":"C-216","ruta":"Ruta 4","compras":[8,23,40,54,70],"dias":101,"ritmo":14,"al_mes":1283},{"id":"C-151","ruta":"Ruta 3","compras":[1,9,16,22,30,37,47,54,61,69,75,83,90,97,103,111,118,126,134,141,146,153],"dias":18,"ritmo":7,"al_mes":1082},{"id":"C-015","ruta":"Ruta 3","compras":[5,12,20,26,34,41,47,54,59,68,71,79,86],"dias":85,"ritmo":7,"al_mes":1041},{"id":"C-215","ruta":"Ruta 3","compras":[12,23,40,49,61,78],"dias":93,"ritmo":13,"al_mes":674},{"id":"C-099","ruta":"Ruta 3","compras":[9,43,73],"dias":98,"ritmo":34,"al_mes":649},{"id":"C-211","ruta":"Ruta 3","compras":[3,10,16,26,35,42,48,57,63,68,76,83,89,96,104,111],"dias":60,"ritmo":7,"al_mes":621},{"id":"C-210","ruta":"Ruta 2","compras":[5,12,19,28,36,42,49,56,64,70,76,80,89,97,105,113,122],"dias":49,"ritmo":8,"al_mes":579},{"id":"C-115","ruta":"Ruta 3","compras":[15,44,71,101],"dias":70,"ritmo":30,"al_mes":550},{"id":"C-103","ruta":"Ruta 3","compras":[8,20,33,47,59,75,92],"dias":79,"ritmo":14,"al_mes":542},{"id":"C-207","ruta":"Ruta 3","compras":[13,24,41,54,70,82],"dias":89,"ritmo":14,"al_mes":537},{"id":"C-119","ruta":"Ruta 3","compras":[24,50,68,89,110],"dias":61,"ritmo":21,"al_mes":484},{"id":"C-142","ruta":"Ruta 2","compras":[12,26,42,57],"dias":114,"ritmo":16,"al_mes":437},{"id":"C-037","ruta":"Ruta 1","compras":[7,15,22,27,35,42,51,59,66,72,78],"dias":93,"ritmo":7,"al_mes":374},{"id":"C-183","ruta":"Ruta 3","compras":[3,10,16,26,33,40,47,55,63,70,75,83,90,98,105,111,119,127,135,142],"dias":29,"ritmo":8,"al_mes":360},{"id":"C-209","ruta":"Ruta 1","compras":[12,43,75],"dias":96,"ritmo":32,"al_mes":347},{"id":"C-058","ruta":"Ruta 2","compras":[19,36,56,82,103],"dias":68,"ritmo":21,"al_mes":325},{"id":"C-065","ruta":"Ruta 1","compras":[27,59,91],"dias":80,"ritmo":32,"al_mes":308},{"id":"C-035","ruta":"Ruta 3","compras":[1,16,31,48,61,76,91,101],"dias":70,"ritmo":15,"al_mes":297},{"id":"C-146","ruta":"Ruta 2","compras":[6,13,19,26,33,40,48,56,62,69,76,83],"dias":88,"ritmo":7,"al_mes":293},{"id":"C-023","ruta":"Ruta 3","compras":[14,35,49,65,86],"dias":85,"ritmo":21,"al_mes":273},{"id":"C-003","ruta":"Ruta 3","compras":[8,28,50,71,96,119],"dias":52,"ritmo":22,"al_mes":193},{"id":"C-059","ruta":"Ruta 3","compras":[5,20,33,47,64],"dias":107,"ritmo":14,"al_mes":153}],"reglas":[["Llamar al que lleva 30 días sin comprar",100,67],["Comparar a cada uno con su propio ritmo",87,71]]},"semanas":[{"fecha":"2026-12-06","salto":1,"antes":[10777.0,11446.0,10923.0,11476.0,11151.0,12324.0,10898.0,10862.0,11395.0],"pista":"Pista: esa semana cae la quincena y es diciembre.","real":14216,"modelo":13779,"mano":11369},{"fecha":"2026-12-13","salto":2,"antes":[10777.0,11446.0,10923.0,11476.0,11151.0,12324.0,10898.0,10862.0,11395.0],"pista":"Pista: esa semana no cae la quincena y es diciembre.","real":13689,"modelo":13208,"mano":11369},{"fecha":"2026-12-20","salto":3,"antes":[10777.0,11446.0,10923.0,11476.0,11151.0,12324.0,10898.0,10862.0,11395.0],"pista":"Pista: esa semana cae la quincena y es diciembre.","real":13946,"modelo":14228,"mano":11369},{"fecha":"2026-09-06","salto":0,"antes":[11538.0,10593.0,11618.0,10419.0,12312.0,10603.0,11659.0,10586.0,10795.0],"pista":"Pista: esa semana cae la quincena.","real":11821,"modelo":11419,"mano":10911},{"fecha":"2026-09-13","salto":1,"antes":[11538.0,10593.0,11618.0,10419.0,12312.0,10603.0,11659.0,10586.0,10795.0],"pista":"Pista: esa semana no cae la quincena.","real":11013,"modelo":10653,"mano":10911},{"fecha":"2026-09-20","salto":2,"antes":[11538.0,10593.0,11618.0,10419.0,12312.0,10603.0,11659.0,10586.0,10795.0],"pista":"Pista: esa semana cae la quincena.","real":11418,"modelo":11476,"mano":10911},{"fecha":"2026-09-27","salto":3,"antes":[11538.0,10593.0,11618.0,10419.0,12312.0,10603.0,11659.0,10586.0,10795.0],"pista":"Pista: esa semana no cae la quincena.","real":10777,"modelo":10680,"mano":10911},{"fecha":"2026-10-04","salto":0,"antes":[12312.0,10603.0,11659.0,10586.0,10795.0,11821.0,11013.0,11418.0,10777.0],"pista":"Pista: esa semana cae la quincena.","real":11446,"modelo":11577,"mano":11257},{"fecha":"2026-10-11","salto":1,"antes":[12312.0,10603.0,11659.0,10586.0,10795.0,11821.0,11013.0,11418.0,10777.0],"pista":"Pista: esa semana no cae la quincena.","real":10923,"modelo":10731,"mano":11257},{"fecha":"2026-10-18","salto":2,"antes":[12312.0,10603.0,11659.0,10586.0,10795.0,11821.0,11013.0,11418.0,10777.0],"pista":"Pista: esa semana cae la quincena.","real":11476,"modelo":11709,"mano":11257},{"fecha":"2026-10-25","salto":3,"antes":[12312.0,10603.0,11659.0,10586.0,10795.0,11821.0,11013.0,11418.0,10777.0],"pista":"Pista: esa semana no cae la quincena.","real":11151,"modelo":10759,"mano":11257},{"fecha":"2026-11-01","salto":0,"antes":[10795.0,11821.0,11013.0,11418.0,10777.0,11446.0,10923.0,11476.0,11151.0],"pista":"Pista: esa semana cae la quincena.","real":12324,"modelo":12240,"mano":11249},{"fecha":"2026-11-08","salto":1,"antes":[10795.0,11821.0,11013.0,11418.0,10777.0,11446.0,10923.0,11476.0,11151.0],"pista":"Pista: esa semana no cae la quincena.","real":10898,"modelo":10791,"mano":11249},{"fecha":"2026-11-15","salto":2,"antes":[10795.0,11821.0,11013.0,11418.0,10777.0,11446.0,10923.0,11476.0,11151.0],"pista":"Pista: esa semana cae la quincena.","real":10862,"modelo":11183,"mano":11249},{"fecha":"2026-11-22","salto":3,"antes":[10795.0,11821.0,11013.0,11418.0,10777.0,11446.0,10923.0,11476.0,11151.0],"pista":"Pista: esa semana cae la quincena.","real":11395,"modelo":11213,"mano":11249},{"fecha":"2026-11-29","salto":0,"antes":[10777.0,11446.0,10923.0,11476.0,11151.0,12324.0,10898.0,10862.0,11395.0],"pista":"Pista: esa semana no cae la quincena.","real":11257,"modelo":10833,"mano":11369}],"limpia":[["Centro","01/09/2026","10:13","Almuerzo ejecutivo","10.00"],["Centro","01/09/2026","10:13","Carimañolas","3.00"],["Norte","03/10/2026","15:44","Arroz con pollo","-6.00"],["Oeste","01/09/2026","10:53","Costillas BBQ","12.50"],["Oeste","01/09/2026","10:53","Café","1.00"]]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('datos').textContent),$=i=>document.getElementById(i);
+const n0=x=>Math.round(x).toLocaleString('en-US'),B=x=>'B/.\u00a0'+n0(x),pc=x=>Math.abs(x*100).toFixed(1)+' %';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const seg=(id,ops,ini,fn)=>{const e=$(id);e.innerHTML=ops.map(o=>`<button type="button" aria-pressed="${o===ini}">${o}</button>`).join('');
+ e.onclick=x=>{const b=x.target.closest('button');if(!b)return;for(const o of e.children)o.setAttribute('aria-pressed',o===b);fn(b.textContent)}};
+
+// el correo que llega solo: lo escribe muestras/reporte/reporte.gs; va aparte para que el estilo de esta página no lo cambie
+const carta=$('carta').attachShadow({mode:'open'}),dicho=['Antes de las 8 el gerente ya tiene su semana en el correo. Nadie tuvo que juntar archivos de Excel.','El total no cuadra, así que el gerente no recibe un número equivocado. El aviso me llega a mí, con la diferencia, y busco qué falta.','No sale un reporte a medias. Me llega el aviso, y el correo sale solo en cuanto alguien suba el archivo.'];
+const lunes=n=>{const i=D.correos.findIndex(c=>c.n===n),c=D.correos[i];$('h-lunes').textContent=dicho[i];$('sobre').innerHTML=`Para: ${esc(c.para)}<br>Asunto: <b>${esc(c.asunto)}</b>`;carta.innerHTML=c.html;$('correo').classList.toggle('corta',!i)};
+$('entero').onclick=()=>$('correo').classList.remove('corta');
+seg('f-lunes',D.correos.map(c=>c.n),D.correos[0].n,lunes);lunes(D.correos[0].n);
+
+// tres locales
+const H=[10,11,12,13,14,15,16,17,18,19,20],M=['Septiembre','Octubre','Noviembre'],corta=h=>h<12?h+'a':(h===12?12:h-12+'p'),larga=h=>h<12?h+' a. m.':(h===12?12:h-12)+' p. m.';
+const FR=[['la mañana',0,2],['el almuerzo',2,5],['la tarde',5,8],['la cena',8,11]];
+let loc='Oeste',mes='Noviembre';
+const suma=m=>{const o={v:0,t:0,h:H.map(()=>0),p:D.platos.map(()=>0)};for(const l of loc==='Los tres'?Object.keys(D.fonda):[loc]){const c=D.fonda[l][m];o.v+=c.v;o.t+=c.t;c.h.forEach((x,i)=>o.h[i]+=x);c.p.forEach((x,i)=>o.p[i]+=x)}return o};
+const fonda=()=>{const i=M.indexOf(mes),a=suma(i),b=i?suma(i-1):null,antes=i?M[i-1].toLowerCase():'',max=Math.max(...M.flatMap((_,k)=>suma(k).h)),s=loc==='Los tres';
+ if(b){const f=FR.map(([n,x,y])=>[n,a.h.slice(x,y).reduce((p,q)=>p+q)-b.h.slice(x,y).reduce((p,q)=>p+q)]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))[0],c=a.v/b.v-1;
+  $('h-local').textContent=`${s?'Los tres locales vendieron':loc+' vendió'} ${pc(c)} ${c<0?'menos':'más'} que en ${antes}. Lo que más cambió es ${f[0]}: ${B(Math.abs(f[1]))} ${f[1]<0?'menos':'más'}.`}
+ else $('h-local').textContent='Septiembre es el primer mes de la muestra. Elija octubre o noviembre para comparar.';
+ $('cifras').innerHTML=[[B(a.v),'venta de '+mes.toLowerCase()],[b?(a.v<b.v?'-':'+')+pc(a.v/b.v-1):'sin dato','contra el mes anterior'],[n0(a.t),'tickets'],['B/.\u00a0'+(a.v/a.t).toFixed(2),'ticket promedio']].map(([x,y])=>`<div><b>${x}</b><span>${y}</span></div>`).join('');
+ $('l-horas').innerHTML=`<i></i>${mes.toLowerCase()}${b?`<i class="a"></i>${antes}`:''}`;
+ $('horas').innerHTML=H.map((h,k)=>`<button type="button" aria-label="${larga(h)}: ${B(a.h[k])}"><div><i style="height:${a.h[k]/max*96}%"></i>${b?`<i class="a" style="bottom:${b.h[k]/max*96}%"></i>`:''}</div>${corta(h)}</button>`).join('');
+ const lee=k=>{[...$('horas').children].forEach((e,j)=>e.classList.toggle('si',j===k));const d=b&&a.h[k]-b.h[k];$('lee-hora').textContent=`De ${larga(H[k])} a ${larga(H[k]+1)}: ${B(a.h[k])} en el mes.`+(b?` Son ${B(Math.abs(d))} ${d<0?'menos':'más'} que en ${antes}.`:'')};
+ [...$('horas').children].forEach((e,k)=>{e.onmouseenter=e.onfocus=e.onclick=()=>lee(k)});
+ lee(b?a.h.map((x,k)=>[Math.abs(x-b.h[k]),k]).sort((x,y)=>y[0]-x[0])[0][1]:a.h.indexOf(Math.max(...a.h)));
+ const top=a.p.map((v,k)=>[D.platos[k],v]).sort((x,y)=>y[1]-x[1]).slice(0,6);
+ $('platos').innerHTML=top.map(([p,v])=>`<li><span>${esc(p)}</span><span><i style="width:${v/top[0][1]*100}%"></i></span><b>${n0(v)}</b></li>`).join('');
+ $('t-horas').innerHTML=`<tr><th>Hora</th>${b?`<th>${M[i-1]}</th>`:''}<th>${mes}</th>${b?'<th>Cambio</th>':''}</tr>`+H.map((h,k)=>`<tr><td>${larga(h)}</td>${b?`<td>${n0(b.h[k])}</td>`:''}<td>${n0(a.h[k])}</td>${b?`<td>${a.h[k]<b.h[k]?'-':'+'}${n0(Math.abs(a.h[k]-b.h[k]))}</td>`:''}</tr>`).join('')};
+seg('f-local',['Los tres','Centro','Norte','Oeste'],loc,v=>{loc=v;fonda()});seg('f-mes',M,mes,v=>{mes=v;fonda()});fonda();
+
+// clientes
+const C=D.clientes,x=d=>(d/C.dias*100).toFixed(2);
+const lista=r=>{const de=C.lista.filter(c=>r==='Todas'||c.ruta===r),f=de.slice(0,10),e=$('lista');$('cuantos').textContent=f.length<de.length?`Los ${f.length} que más compraban, de ${de.length}.`:'';
+ e.innerHTML=f.map(c=>`<button type="button"><span>${c.id}</span><span class="tira"><i class="s" style="left:${x(c.compras.at(-1))}%;right:0"></i>${c.compras.map(d=>`<i style="left:${x(d)}%"></i>`).join('')}</span><b>${c.dias} días</b></button>`).join('');
+ const lee=k=>{const c=f[k];[...e.children].forEach((b,j)=>b.classList.toggle('si',j===k));$('lee-cliente').textContent=`${c.id} compraba cada ${c.ritmo} días y lleva ${c.dias} sin comprar. Son ${B(c.al_mes)} al mes. No le pregunte por qué se fue: pregúntele qué le faltó la última vez.`};
+ [...e.children].forEach((b,k)=>b.onclick=()=>lee(k));lee(0)};
+seg('f-ruta',['Todas','Ruta 1','Ruta 2','Ruta 3','Ruta 4'],'Ruta 3',lista);lista('Ruta 3');
+$('reglas').innerHTML=C.reglas.map(([n,l,h])=>`<div><b>${n}</b><div class="b" style="width:${l/C.reglas[0][1]*100}%"><i style="width:${h/l*100}%"></i></div><span>${l} llamadas, ${h} aciertos</span></div>`).join('');
+
+// autorizacion: las mismas reglas que muestras/aprobacion/aprobacion.gs
+const LIM=200,leer=t=>{t=t.replace(/B\/\.?|\$|\s/gi,'');if(!/^(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?$/.test(t))return null;const n=+t.replace(/,/g,'');return n>0?n:null};
+const hora=()=>new Date().toLocaleTimeString('es-PA',{hour:'numeric',minute:'2-digit'}),anota=t=>{const li=document.createElement('li');li.textContent=hora()+' '+t;$('registro').prepend(li);while($('registro').children.length>5)$('registro').lastChild.remove()};
+let ped=null;
+const camino=(...c)=>$('camino').innerHTML=['Alguien pide',`¿Pasa de B/. ${LIM}?`,'El gerente decide','Se compra'].map((t,i)=>`<li class="${c[i]||''}">${t}</li>`).join('');
+const dice=(t,botones)=>{const p=document.createElement('p');p.className='hallazgo';p.style.cssText='margin:0;min-height:0;font-size:19px';p.textContent=t;$('decision').replaceChildren(p);if(botones)$('decision').insertAdjacentHTML('beforeend','<p class="botones"><button type="button" class="accion" id="si">Autorizar</button><button type="button" class="accion no" id="no">Rechazar</button></p>')};
+const enviar=foco=>{const que=$('que').value.trim()||'Pedido sin detalle',n=leer($('monto').value),cu=n===null?'un monto que no se entiende':'B/.\u00a0'+n.toLocaleString('en-US',{minimumFractionDigits:2});ped=que+', '+cu;
+ if(n!==null&&n<=LIM){camino('ok','ok','','ok');dice('Pasó solo: no llega a molestar al gerente.');anota(ped+'. Autorizado por la regla.')}
+ else{camino('ok','ok','ya');dice((n===null?'No se entiende el monto, así que lo revisa una persona. ':'Le llegó al gerente, en su correo. ')+'Ahora usted es el gerente:',1);anota(ped+'. Espera al gerente.');
+  $('si').onclick=()=>{camino('ok','ok','ok','ok');dice('Autorizado. Quien pidió recibe el aviso y nadie tuvo que perseguir a nadie.');anota(ped+'. Autorizado por el gerente.')};
+  $('no').onclick=()=>{camino('ok','ok','mal');dice('Rechazado. Queda escrito quién lo decidió y cuándo.');anota(ped+'. Rechazado por el gerente.')};
+  if(foco)$('si').focus({preventScroll:true})}};
+$('pedido').onsubmit=e=>{e.preventDefault();enviar(1)};
+anota('Papel para la impresora, B/. 45.00. Autorizado por la regla.');enviar();
+
+// forecast
+const S=D.semanas;let ronda=0,visto=false;
+const fecha=t=>{const [,m,d]=t.split('-');return +d+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m-1]};
+const pinta=()=>{const r=S[ronda],g=$('grafico'),W=g.clientWidth,A=270,iz=62,ab=34,v=+$('calculo').value,todo=[...r.antes,r.real,r.modelo,r.mano,+$('calculo').min,+$('calculo').max],lo=Math.min(...todo),hi=Math.max(...todo),N=r.antes.length+r.salto,X=i=>iz+(W-iz-16)*i/N,Y=y=>A-ab-(A-ab-14)*(y-lo)/(hi-lo),paso=2000,li=[];
+ for(let y=Math.ceil(lo/paso)*paso;y<=hi;y+=paso)li.push(`<line x1="${iz}" x2="${W}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--linea)"/><text x="${iz-8}" y="${Y(y)+4}" text-anchor="end">${n0(y)}</text>`);
+ const an=Math.min(46,(W-iz)/N);
+ g.innerHTML=li.join('')+`<rect x="${X(N)-an/2}" y="6" width="${an}" height="${A-ab-6}" rx="5" fill="var(--amarillo)" opacity=".45"/><polyline points="${r.antes.map((y,i)=>X(i)+','+Y(y)).join(' ')}" fill="none" stroke="var(--tinta)" stroke-width="2.5" stroke-linejoin="round"/>`+r.antes.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="4" fill="var(--tinta)"/>`).join('')
+  +(visto?`<circle cx="${X(N)}" cy="${Y(r.mano)}" r="7" fill="var(--antes)" stroke="var(--fondo)" stroke-width="2"/><circle cx="${X(N)}" cy="${Y(r.modelo)}" r="7" fill="var(--marca)" stroke="var(--fondo)" stroke-width="2"/><circle cx="${X(N)}" cy="${Y(r.real)}" r="8" fill="var(--tinta)" stroke="var(--fondo)" stroke-width="2"/>`:'')
+  +`<path d="M${X(N)-an/2-2} ${Y(v)}h${an+4}" stroke="var(--rojo)" stroke-width="4" stroke-linecap="round"/><text x="${iz}" y="${A-8}">hace ${N} semanas</text><text x="${W}" y="${A-8}" text-anchor="end">esa semana</text>`;
+ $('v-calculo').textContent='Su cálculo: '+B(v)};
+const nueva=()=>{const r=S[ronda],c=$('calculo');visto=false;c.min=8000;c.max=17000;c.value=Math.round(r.antes.at(-1)/50)*50;c.disabled=false;$('t-semana').textContent='Venta de cada semana. La marcada termina el '+fecha(r.fecha)+'.';$('lee-semana').textContent=r.pista;$('fallo').innerHTML='';$('ver').textContent='Ver qué pasó';pinta()};
+$('calculo').oninput=pinta;
+$('ver').onclick=()=>{if(visto){ronda=(ronda+1)%S.length;nueva();return}
+ visto=true;const r=S[ronda],v=+$('calculo').value,f=[['Usted',v,'var(--rojo)'],['El forecast',r.modelo,'var(--marca)'],['Promedio de 4 semanas',r.mano,'var(--antes)']].map(([n,y,c])=>[n,Math.abs(y-r.real),c]),mx=Math.max(...f.map(q=>q[1]),1),g=[...f].sort((a,b)=>a[1]-b[1])[0][0];
+ $('calculo').disabled=true;$('lee-semana').textContent=`Vendió ${B(r.real)}. `+(g==='Usted'?'Esta vez ganó usted.':g==='El forecast'?'El forecast quedó más cerca.':'Esta vez ganó el promedio. Por eso se prueba en muchas semanas y no en una.');
+ $('fallo').innerHTML='<li style="display:block;color:var(--suave)">Por cuánto falló cada uno, en balboas</li>'+f.map(([n,e,c])=>`<li><span>${n}</span><span><i style="width:${e/mx*100}%;background:${c}"></i></span><b>${n0(e)}</b></li>`).join('');$('ver').textContent='Probar otra semana';pinta()};
+nueva();const ro=new ResizeObserver(pinta);ro.observe($('grafico'));
+
+// archivos
+$('limpia').innerHTML=D.limpia.map(f=>'<tr>'+f.map(x=>`<td>${esc(x)}</td>`).join('')+'</tr>').join('');
+
+// fotos de power bi
+const F=$('fotos'),mueve=d=>{const w=F.firstElementChild.getBoundingClientRect().width+18;F.scrollTo({left:(Math.round(F.scrollLeft/w)+d)*w,behavior:'smooth'})};
+$('atras').onclick=()=>mueve(-1);$('sigue').onclick=()=>mueve(1);F.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();mueve(e.key==='ArrowRight'?1:-1)}};
+}
+</script>
+</body>
+</html>
